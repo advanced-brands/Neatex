@@ -23,6 +23,7 @@ body {
 
 /* Navbar */
 .navbar {
+  position: fixed;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -31,7 +32,7 @@ body {
   position: absolute;
   top: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 1000;
 }
 
 .navbar img {
@@ -261,7 +262,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(95, 140, 199, 0.55);
+  background: rgba(69, 106, 155, 0.55);
   z-index: 1;
 }
 
@@ -275,7 +276,7 @@ body {
 /* title styling */
 .section-title {
   font-size: 2.5rem;
-  color: var(--secondary);
+  color: var(--primary);
   margin-bottom: 3rem;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -293,8 +294,8 @@ body {
 /* each service card */
 .service-block {
   flex: 1 1 calc(33.333% - 2rem);
-  background: rgba(40, 75, 77, 0.12);
-  backdrop-filter: blur(8px);
+  background: rgba(182, 206, 206, 0.12);
+  backdrop-filter: blur(4px);
   padding: 2rem;
   border-radius: 16px;
   text-align: left;
@@ -309,14 +310,14 @@ body {
 
 /* headings */
 .service-block h3 {
-  color: var(--secondary);
+  color: var(--primary);
   margin-bottom: 0.8rem;
   font-size: 1.4rem;
 }
 
 /* paragraph */
 .service-block p {
-  color: #eaeaea;
+  color: var(--primary);
   margin-bottom: 1rem;
   line-height: 1.6;
 }
