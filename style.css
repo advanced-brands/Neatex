@@ -16,8 +16,8 @@
 body {
   color: var(--text);
   line-height: 1.6;
-  
-  
+
+
 }
 
 
@@ -33,16 +33,20 @@ body {
   width: 100%;
   z-index: 10;
 }
+
 .navbar img {
   height: 45px;
 }
+
 .navbar nav a {
   margin-left: 2rem;
-  color: #fff; /* white text since it’s over hero image */
+  color: #fff;
+  /* white text since it’s over hero image */
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
+
 .navbar nav a:hover {
   color: var(--primary);
 }
@@ -50,13 +54,15 @@ body {
 /* HERO */
 .hero {
   position: relative;
-  height: 70vh; /* adjust as needed */
+  height: 70vh;
+  /* adjust as needed */
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   color: var(--text);
-  overflow: visible; /* allow wave to show outside bottom edge if needed */
+  overflow: visible;
+  /* allow wave to show outside bottom edge if needed */
   background: url("images/Untitled\ design\ \(1\).png") center/cover no-repeat;
 }
 
@@ -74,10 +80,13 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 140px; /* tweak height for deeper or shallower wave */
+  height: 140px;
+  /* tweak height for deeper or shallower wave */
   display: block;
-  z-index: 4; /* must be above hero content and above next section */
-  pointer-events: none; /* so it doesn't block clicks */
+  z-index: 4;
+  /* must be above hero content and above next section */
+  pointer-events: none;
+  /* so it doesn't block clicks */
   fill: var(--primary);
 }
 
@@ -85,9 +94,12 @@ body {
 .how-section {
   position: relative;
   background: var(--primary);
-  margin-top: -2px;            /* tiny nudge to remove hairline gaps */
-  padding-top: 5.5rem;        /* give space for content since it moves up */
-  z-index: 1;                  /* lower than wave */
+  margin-top: -2px;
+  /* tiny nudge to remove hairline gaps */
+  padding-top: 5.5rem;
+  /* give space for content since it moves up */
+  z-index: 1;
+  /* lower than wave */
 }
 
 /* If you had a big visible seam, use a negative margin larger (example) */
@@ -98,179 +110,345 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.2));
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.2));
   z-index: 2;
 }
 
 
 /* Sections */
-.how-section, .services, .why-us {
-  padding: 5rem 5%;
+/* About Section */
+.about-section {
+  background: linear-gradient(180deg, #15396d 0%, #0d2a52 100%);
+  color: #ffffff;
+  padding: 6rem 5%;
+  text-align: left;
+  position: relative;
+}
+
+.about-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--secondary);
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.about-section .intro,
+.about-section .statement {
+  max-width: 900px;
+  margin: 0 auto 2rem auto;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #f2f2f2;
   text-align: center;
 }
 
-/* How It Works */
+.about-section .statement {
+  font-style: italic;
+  color: #dfe9f3;
+  margin-bottom: 4rem;
+}
 
-.steps {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  margin-top: 2rem;
+/* Info Grid (Vision, Mission, Values, Target Market) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto 4rem auto;
 }
-.step {
-  width: 280px;
-  margin: 1rem;
+
+.info-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--secondary);
+  padding: 2rem 1.8rem;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
 }
-.step img {
-  height: 80px;
+
+.info-card:hover {
+  transform: translateY(-6px);
+  background: rgba(23, 164, 218, 0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.info-card h3 {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.info-card p {
+  color: #eaeaea;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.info-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.info-card li {
+  margin-bottom: 0.7rem;
+  line-height: 1.6;
+  font-size: 1rem;
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.info-card li::before {
+  content: "•";
+  color: var(--secondary);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Brand Promise */
+.brand-promise {
+  max-width: 850px;
+  margin: 3rem auto 0 auto;
+  text-align: center;
+}
+
+.brand-promise h3 {
+  color: var(--secondary);
+  font-size: 1.7rem;
   margin-bottom: 1rem;
 }
 
-.how-section h3 {
-  font-size: 1.4rem;         /* slightly larger than base text */
-  font-weight: 600;          /* semi-bold for emphasis */
-  color: var(--text);            /* deep teal or dark cyan tone */
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  text-transform: capitalize; /* consistent title case */
-  letter-spacing: 0.5px;     /* subtle spacing for clarity */
-  text-align: center;        /* matches your icons layout */
-  transition: color 0.3s ease, transform 0.3s ease;
+.brand-promise p {
+  font-size: 1.1rem;
+  color: #eaeaea;
+  font-style: italic;
+  line-height: 1.7;
 }
 
-.how-section p {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text);               /* softer text for contrast */
-  max-width: 320px;          /* keeps text readable under icons */
-  margin: 0 auto 1.5rem auto;/* centers text under each icon */
-  transition: color 0.3s ease;
+@media (max-width: 768px) {
+  .about-section h2 {
+    font-size: 2rem;
+  }
+
+  .info-grid {
+    gap: 1.8rem;
+  }
+
+  .info-card {
+    padding: 1.6rem;
+  }
 }
 
-.container {
-  max-width: 1200px;   /* adjust for your design */
-  margin: 0 auto;      /* centers it */
-  padding: 0 2rem;     /* keeps some space from edges */
-  
-}
 
 
 /* Services */
+/* SERVICES SECTION */
 .services {
   position: relative;
   background: url("images/contact.jfif") center/cover no-repeat;
-  min-height: 400px;
-  
+  padding: 6rem 1rem;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
 }
 
-
+/* dark overlay for readability */
 .services::before {
   content: "";
   position: absolute;
-  inset: 0; /* full coverage */
-  background: inherit; /* uses the same background image */
-  filter: blur(6px); /* adjust blur amount */
+  inset: 0;
+  background: rgba(95, 140, 199, 0.55);
   z-index: 1;
 }
 
-.services ul,
-.services h2,
-.services p {
+.services .overlay {
   position: relative;
-  z-index: 2; /* above the blurred background */
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.services ul {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* two equal columns */
-  gap: 1rem 4rem;                         /* row gap, column gap */
-  margin-top: 2rem;
+/* title styling */
+.section-title {
+  font-size: 2.5rem;
+  color: var(--secondary);
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* make each "row" display its cards horizontally */
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* each service card */
+.service-block {
+  flex: 1 1 calc(33.333% - 2rem);
+  background: rgba(40, 75, 77, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* headings */
+.service-block h3 {
+  color: var(--secondary);
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+}
+
+/* paragraph */
+.service-block p {
+  color: #eaeaea;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* bullet list */
+.service-block ul {
   list-style: none;
+  margin: 0;
   padding: 0;
+  display: grid;
+  gap: 0.5rem;
 }
 
-.services li {
+.service-block li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: #f7f7f7;
   font-weight: 500;
-  color: var(--text);
-  text-align: start;
-  align-content: center;
-  justify-content: center;
+  line-height: 1.5;
+}
+
+.service-block li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--secondary);
+  font-size: 1.2rem;
+}
+
+/* responsive adjustments */
+@media (max-width: 992px) {
+  .service-block {
+    flex: 1 1 calc(50% - 2rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .service-block {
+    flex: 1 1 100%;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
 }
 
 
-/* Why Us */
+
 /* Why Us Section */
 .why-us {
   background: linear-gradient(135deg, #15396d 0%, #0d2a52 100%);
   color: var(--text);
   text-align: center;
-  padding: 5rem 2rem;
+  padding: 6rem 2rem;
   position: relative;
   overflow: hidden;
 }
 
+/* title */
 .why-us h2 {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   font-weight: 700;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--secondary);
+  position: relative;
+  z-index: 2;
 }
 
+/* grid */
 .why-grid {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
-  flex-wrap: wrap;
   max-width: 1100px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
-.column {
-  flex: 1 1 45%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-/* Each Feature Card */
+/* cards */
 .feature {
   background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-left: 4px solid var(--secondary);
-  padding: 1.5rem;
-  border-radius: 12px;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.3px;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  text-align: left;
   transition: all 0.3s ease;
 }
 
 .feature:hover {
   transform: translateY(-6px);
-  background: rgba(23, 164, 218, 0.15);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-  border-left-color: #ffffff;
+  background: rgba(23, 164, 218, 0.18);
+  border-left-color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* Decorative Glow (Optional) */
+/* feature headings */
+.feature h3 {
+  font-size: 1.3rem;
+  color: var(--secondary);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/* feature paragraphs */
+.feature p {
+  color: #eaeaea;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* background glow */
 .why-us::before {
   content: "";
   position: absolute;
-  top: -100px;
+  top: -80px;
   left: -100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(23,164,218,0.3) 0%, transparent 70%);
-  filter: blur(80px);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(23, 164, 218, 0.35) 0%, transparent 70%);
+  filter: blur(100px);
   z-index: 0;
 }
 
 
 /* Contact Section */
-/* Contact Section */
+/* Contact Section*/
 .contact {
   position: relative;
   background: url("images/contact.jfif") center/cover no-repeat;
@@ -329,7 +507,8 @@ body {
   background: transparent;
   position: relative;
   z-index: 2;
-  margin-top: 0; /* remove the overlap */
+  margin-top: 0;
+  /* remove the overlap */
 }
 
 /* Smooth fade so footer blends with contact section */
@@ -353,4 +532,3 @@ body {
 .footer a:hover {
   color: #fff;
 }
-
