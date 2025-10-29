@@ -2,6 +2,8 @@
   --primary: #15396d;
   --secondary: #17a4da;
   --text: #ffffff;
+  --nav-height: 84px;
+  /* approximate height of navbar (used to offset page content) */
 }
 
 * {
@@ -17,6 +19,8 @@ body {
   color: var(--text);
   line-height: 1.6;
 
+  /* keep page layout visually unchanged (navbar overlays hero).
+    Anchor targets are handled with scroll-margin-top below so links won't be hidden. */
 
 }
 
@@ -24,19 +28,78 @@ body {
 /* Navbar */
 .navbar {
   position: fixed;
+  /* keep the navbar fixed at the top */
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1.2rem 5%;
   background: transparent;
-  position: absolute;
-  top: 0;
+  /* restore the original transparent look */
   width: 100%;
   z-index: 1000;
 }
 
+/* Prevent anchor links or section headings from being hidden behind the fixed navbar */
+section,
+.about-section,
+.services,
+.why-us,
+.contact,
+.footer {
+  scroll-margin-top: var(--nav-height);
+}
+
 .navbar img {
   height: 45px;
+}
+
+/* Hamburger (mobile) button */
+.nav-toggle {
+  display: none;
+  /* shown on small screens via media query */
+  background: none;
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggle:focus {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.nav-toggle .hamburger {
+  display: block;
+  position: relative;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.nav-toggle .hamburger::before,
+.nav-toggle .hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.25s ease, top 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle .hamburger::before {
+  top: -7px;
+}
+
+.nav-toggle .hamburger::after {
+  top: 7px;
 }
 
 .navbar nav a {
@@ -46,6 +109,62 @@ body {
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
+}
+
+/* Mobile styles: hamburger and vertical nav */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .navbar {
+    padding: 0.8rem 4%;
+  }
+
+  /* Hide desktop nav by default on mobile */
+  .navbar nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--primary);
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 1.5rem;
+    gap: 0.25rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+  }
+
+  .navbar nav a {
+    margin: 0.5rem 0;
+    color: #fff;
+    font-size: 1.05rem;
+    padding: 0.4rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* When nav is open (header has class nav-open) show the nav */
+  .navbar.nav-open nav {
+    display: flex;
+  }
+
+  /* Animate hamburger into an X when open */
+  .navbar.nav-open .nav-toggle .hamburger {
+    background: transparent;
+  }
+
+  .navbar.nav-open .nav-toggle .hamburger::before {
+    transform: translateY(7px) rotate(45deg);
+    top: 0;
+  }
+
+  .navbar.nav-open .nav-toggle .hamburger::after {
+    transform: translateY(-7px) rotate(-45deg);
+    top: 0;
+  }
 }
 
 .navbar nav a:hover {
